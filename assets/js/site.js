@@ -16,6 +16,7 @@
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     themeBtn.querySelector('.sun').style.display = dark ? 'block' : 'none';
     themeBtn.querySelector('.moon').style.display = dark ? 'none' : 'block';
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = dark ? '#11110f' : '#ffffff'; });
   };
   syncTheme();
   themeBtn.addEventListener('click', () => {
@@ -275,4 +276,33 @@
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
+})();
+
+/* Email links open the visitor's mail app. In a framed preview, where mail links are often blocked,
+   clicking one also copies the address and says so, so the visitor always has it. */
+(() => {
+  if (window.self === window.top) return;
+  const links = document.querySelectorAll('a[href^="mailto:"]');
+  if (!links.length) return;
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.hidden = true;
+  document.body.appendChild(toast);
+  let timer;
+  const show = msg => { toast.textContent = msg; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 3500); };
+  links.forEach(a => a.addEventListener('click', () => {
+    const addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    try {
+      navigator.clipboard.writeText(addr).then(() => show('Email address copied: ' + addr), () => show('Email: ' + addr));
+    } catch (e) { show('Email: ' + addr); }
+  }));
+})();
+
+/* Links to other sites, and PDFs such as the resume, open in a new tab. */
+(() => {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    let ext = false;
+    try { ext = /^https?:/i.test(h) && new URL(h, location.href).origin !== location.origin; } catch (e) {}
+    if ((ext || /\.pdf($|[?#])/i.test(h)) && !a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
 })();

@@ -546,3 +546,6 @@ a.full-b,button.full-b{padding:0 18px}
 .next .btn-line{margin-top:48px;height:40px;padding:0 18px;font-size:14px}
 .next a.n{justify-content:flex-start;align-items:flex-start;gap:20px}
 .next .nt{display:block}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
+.toast[hidden]{display:none}
+.about-l .stmt{margin-bottom:30px}
