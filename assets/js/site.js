@@ -87,9 +87,17 @@
   addEventListener('resize', onScroll);
   onScroll();
 
+  /* experience: years at each company, worked out from the from and to years ("now" is this year) */
+  document.querySelectorAll('.xp-yr[data-from]').forEach(el => {
+    const from = +el.dataset.from, to = el.dataset.to === 'now' ? new Date().getFullYear() : +el.dataset.to;
+    const n = to - from, out = el.querySelector('.xp-n');
+    if (out && n >= 0) out.textContent = '(' + (n < 1 ? '<1 yr' : n + (n === 1 ? ' yr' : ' yrs')) + ')';
+  });
+
   /* experience rows */
   document.querySelectorAll('.xp-row').forEach(row => {
     const btn = row.querySelector('.tog');
+    if (!btn) return;
     row.addEventListener('click', ev => {
       if (ev.target.closest('.xp-more ul') || String(getSelection()).length) return;   // clicks on the points or text selection don't toggle
       const open = !row.classList.contains('open');
@@ -99,21 +107,32 @@
     });
   });
 
-  /* header nav: mark the section in view (home page) */
+  /* header nav: mark the section in view (home page).
+     Measured from scroll position, not IntersectionObserver's rootMargin: browsers ignore that margin when
+     the page runs inside a frame from another site (as in the artifact viewer), which lit the wrong item. */
   const navLinks = [...document.querySelectorAll('.topnav a[data-sec]')];
-  const navTargets = navLinks.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
-  if (navTargets.length) {
-    const navSpy = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        const a = navLinks.find(l => l.dataset.sec === en.target.id);
-        if (!a) return;
-        if (en.isIntersecting) { navLinks.forEach(l => { l.classList.remove('on'); l.removeAttribute('aria-current'); }); a.classList.add('on'); a.setAttribute('aria-current', 'true'); }
-        else if (a.classList.contains('on') && en.boundingClientRect.top > 0 && en.target === navTargets[0]) { a.classList.remove('on'); a.removeAttribute('aria-current'); }
+  const navPairs = navLinks.map(a => [a, document.getElementById(a.dataset.sec)]).filter(p => p[1]);
+  if (navPairs.length) {
+    let queued = false;
+    const markNav = () => {
+      queued = false;
+      const probe = innerHeight * 0.45;   // the section crossing this line is the one being read
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let cur = null;
+      for (const [a, sec] of navPairs) if (sec.getBoundingClientRect().top <= probe) cur = a;
+      if (atEnd && cur) cur = navPairs[navPairs.length - 1][0];
+      navLinks.forEach(l => {
+        const on = l === cur;
+        l.classList.toggle('on', on);
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navTargets.forEach(t => navSpy.observe(t));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(markNav); } }, { passive: true });
+    addEventListener('resize', markNav);
+    addEventListener('load', markNav);
+    markNav();
   }
-  addEventListener('resize', () => { if (innerWidth >= 900) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth >= 1100) setMenu(false); });
 
   /* case study contents: highlight the section in view */
   const tocLinks = [...document.querySelectorAll('.toc a')];
@@ -189,4 +208,71 @@
     const f = c.dataset.f;
     tiles.forEach(t => { t.hidden = !(f === 'all' || t.dataset.cat.split('|').includes(f)); });
   }));
+})();
+
+/* click-to-enlarge for any img[data-zoom] (pages with their own #lb keep theirs).
+   Images that share a data-g value form a gallery: prev/next buttons and arrow keys step through them. */
+(() => {
+  if (document.getElementById('lb') || !document.querySelector('img[data-zoom]')) return;
+  const lb = document.createElement('div');
+  lb.className = 'lb'; lb.id = 'lb'; lb.hidden = true;
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Full-size image');
+  const arrow = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  lb.innerHTML = '<div class="lb-bar"><span class="lb-hint">Click the image to zoom in or out</span><button class="lb-x" type="button" aria-label="Close">Close <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="lb-s"><img alt=""></div>'
+    + '<div class="lb-nav" hidden><button class="lb-p" type="button" aria-label="Previous screen">' + arrow('M15 6l-6 6 6 6') + '</button><span class="lb-c" aria-live="polite"></span><button class="lb-n" type="button" aria-label="Next screen">' + arrow('M9 6l6 6-6 6') + '</button></div>';
+  document.body.appendChild(lb);
+  const li = lb.querySelector('img'), sc = lb.querySelector('.lb-s'), x = lb.querySelector('.lb-x'),
+        nav = lb.querySelector('.lb-nav'), cnt = lb.querySelector('.lb-c');
+  let last, set = [], idx = 0;
+  const src = t => t.dataset.full || t.currentSrc || t.src;
+  const show = i => {
+    idx = (i + set.length) % set.length; const it = set[idx];
+    li.src = it.src; li.alt = it.alt; lb.classList.remove('z'); sc.scrollTo(0, 0);
+    cnt.textContent = (it.cap ? it.cap + '  ·  ' : '') + (idx + 1) + ' / ' + set.length;
+  };
+  const open = t => {
+    last = document.activeElement;
+    const g = t.dataset.g, seen = new Set(); set = [];
+    (g ? document.querySelectorAll('img[data-zoom][data-g="' + g + '"]') : [t]).forEach((n, k) => {
+      const s = src(n);
+      if (!seen.has(s)) { seen.add(s); set.push({ src: s, alt: n.alt, cap: n.dataset.cap || '', o: n.dataset.gi ? +n.dataset.gi : 1000 + k }); }
+    });
+    set.sort((p, q) => p.o - q.o);
+    nav.hidden = set.length < 2;
+    show(Math.max(0, set.findIndex(it => it.src === src(t))));
+    lb.hidden = false; document.documentElement.style.overflow = 'hidden'; x.focus();
+  };
+  const close = () => { lb.hidden = true; li.src = ''; document.documentElement.style.overflow = ''; if (last) last.focus(); };
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest || lb.contains(t)) return;
+    const b = t.closest('button');
+    const im = t.closest('img[data-zoom]') || (b && b.querySelector('img[data-zoom]'));
+    if (im) { e.preventDefault(); open(im); }
+  });
+  x.addEventListener('click', close);
+  lb.querySelector('.lb-p').addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lb-n').addEventListener('click', () => show(idx + 1));
+  li.addEventListener('click', e => { e.stopPropagation(); lb.classList.toggle('z'); });
+  sc.addEventListener('click', e => { if (e.target === sc) close(); });
+  addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (set.length > 1 && e.key === 'ArrowLeft') show(idx - 1);
+    else if (set.length > 1 && e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+
+/* Up next: shrink the title box to its longest line, so the arrow sits right beside the text. */
+(() => {
+  const fit = () => document.querySelectorAll('.next .nt').forEach(el => {
+    el.style.width = '';
+    const r = document.createRange(); r.selectNodeContents(el);
+    const rects = [...r.getClientRects()];
+    if (!rects.length) return;
+    const left = Math.min(...rects.map(x => x.left)), right = Math.max(...rects.map(x => x.right));
+    el.style.width = Math.ceil(right - left + 1) + 'px';
+  });
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
 })();

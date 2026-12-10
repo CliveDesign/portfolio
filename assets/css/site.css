@@ -67,8 +67,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .menu-btn i{display:block;width:18px;height:1.5px;background:var(--ink);transition:transform .3s;position:relative}
 .menu-btn i+i{margin-top:5px}
 .menu-btn span{display:grid;justify-items:center}
-.menu-open .menu-btn i:first-child{transform:translateY(3.25px) rotate(45deg)}
-.menu-open .menu-btn i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.menu-btn i{transition:transform .3s,opacity .2s}
+.menu-open .menu-btn i:first-child{transform:translateY(6.5px) rotate(45deg)}
+.menu-open .menu-btn i:nth-child(2){opacity:0}
+.menu-open .menu-btn i:last-child{transform:translateY(-6.5px) rotate(-45deg)}
 .menu{position:fixed;inset:0;z-index:55;background:var(--bg);padding-top:96px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .menu-open .menu{opacity:1;visibility:visible}
 .menu nav{border-top:1px solid var(--rule)}
@@ -309,7 +311,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------- photo: hero avatar + About portrait */
 .eyebrow{align-items:center;flex-wrap:nowrap;gap:14px}
 .eb-t{display:flex;flex-wrap:wrap;gap:6px 12px}
-@media(max-width:599px){.eb-t{flex-direction:column;gap:3px}.eb-t span+span::before{display:none}}
+@media(max-width:599px){.eb-t{flex-wrap:wrap;gap:4px 10px;font-size:11px;letter-spacing:.06em}.eb-t span+span::before{margin-right:10px}.eb-t span:nth-child(3){flex-basis:100%}.eb-t span:nth-child(3)::before{display:none}}
 .eyebrow .ava{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--rule-strong)}
 .portrait{margin:0;align-self:start;max-width:320px;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--frame-a);border:1px solid var(--rule)}
 .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -367,6 +369,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tags{gap:4px 0}
 .tags span+span::before{content:"·";margin:0 10px;color:var(--ink-3)}
 .foot{row-gap:32px}
+.foot .tags{flex-basis:100%}
 .changed b{display:block;margin:0 0 6px}
 
 /* ---------- case study videos (click to play) */
@@ -440,8 +443,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .chip{display:inline-flex;align-items:center;gap:8px}
 .chip .ct{min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:inline-grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;background:var(--hover-bg);color:var(--ink-2)}
 .chip.on .ct{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
-.sec-head.sec-head-r{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
-.sec-head-r .va{flex:none;margin-bottom:6px}
+.sec-head.sec-head-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.sec-head-r .va{flex:none;margin-bottom:0}
+@media(max-width:699px){.sec-head.sec-head-r{flex-direction:column;align-items:flex-start;gap:18px}}
 .sec-head-r .va svg,.all-cta .btn-line svg{width:16px;height:16px;transition:transform .25s}
 .sec-head-r .va:hover svg{transform:translateX(4px)}
 
@@ -467,3 +471,78 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .nf-t{color:var(--ink-2);font-size:clamp(17px,1.6vw,20px);margin:20px 0 0}
 .nf-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .nf-ctas .btn-acc{height:48px;display:inline-flex;align-items:center;padding:0 22px}
+/* five nav items: menu button until 1100px, then a slightly tighter pill until 1280px */
+@media(min-width:900px) and (max-width:1099px){.topnav{display:none}.menu-btn{display:grid}}
+@media(min-width:1100px) and (max-width:1279px){.topnav a{padding:9px 14px;font-size:14px}}
+/* click-to-enlarge lightbox */
+img[data-zoom]{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(14,12,9,.92);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#fff}
+.lb-hint{font-size:13px;opacity:.7}
+.lb-x{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px}
+.lb-x svg{width:16px;height:16px}
+.lb-s{flex:1;overflow:auto;padding:0 16px 24px;text-align:center}
+.lb-s img{display:inline-block;max-width:min(100%,1600px);height:auto;cursor:zoom-in;border-radius:6px}
+.lb.z .lb-s img{max-width:none;cursor:zoom-out}
+@media(max-width:599px){.lb-hint{display:none}}
+/* buttons: one shape everywhere. Outline buttons (View All Work, Load more, View All on LinkedIn,
+   View on Behance, View full page) now use the same pill as Resume and Read the case study */
+.btn-line,a.full-b,button.full-b,.skip{border-radius:999px}
+.btn-line{padding:0 22px}
+a.full-b,button.full-b{padding:0 18px}
+/* All work: "Case Study" tag, flush in the thumbnail's top-left corner. Fixed black and white so it stands out
+   on light screenshots in both themes; the tile's own rounded corner clips its top-left */
+.tile-cs{position:absolute;left:0;top:0;z-index:1;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:0 0 6px 0;font-size:10px;font-weight:600;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#111;pointer-events:none}
+/* case study top bar: back link on the left, View All Work on the right */
+.crumb-r{justify-content:space-between;flex-wrap:wrap;row-gap:12px}
+.crumb .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500}
+.crumb .back svg{width:16px;height:16px;transition:transform .25s}
+.crumb .back:hover{text-decoration:underline}
+.crumb .back:hover svg{transform:translateX(-3px)}
+.crumb a.btn-line{height:40px;padding:0 18px;font-size:14px;font-weight:500;text-decoration:none}
+.browser img,.plain img{width:100%;background:#fff}
+.xp .xp-h.xp3,.xp .xp-row.xp3{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"co yr" "ro ro";gap:4px 24px;align-items:baseline}
+.xp .xp-h.xp3{grid-template-areas:"co yr"}
+.xp .xp-h.xp3 span:nth-child(1){grid-area:co}.xp .xp-h.xp3 span:nth-child(2){display:none}.xp .xp-h.xp3 span:nth-child(3){grid-area:yr;text-align:right}
+.xp3 .xp-co{grid-area:co}.xp3 .xp-ro{grid-area:ro;font-weight:400;color:var(--ink-2)}.xp3 .xp-yr{grid-area:yr;text-align:right;white-space:nowrap;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.xp .xp-row.xp3{cursor:default;padding:12px 0}
+.xp .xp-row.xp3:hover .xp-co,.xp .xp-row.xp3:hover .xp-ro{color:inherit}
+@media(min-width:760px){.xp .xp-h.xp3,.xp .xp-row.xp3{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,2fr);grid-template-areas:"co ro yr"}
+.xp .xp-h.xp3 span:nth-child(2){display:block;grid-area:ro}.xp3 .xp-ro{font-weight:500;color:var(--ink)}}
+.xp-n{color:var(--ink-3);opacity:.8}
+.xp .xp-row.xp3{position:relative;isolation:isolate}
+.xp .xp-row.xp3::before{content:"";position:absolute;inset:0 -14px;border-radius:10px;background:var(--hover-bg);opacity:0;transition:opacity .2s;z-index:-1}
+.xp .xp-row.xp3:hover::before{opacity:1}
+.xp .xp-row.xp3{align-items:center}
+.lg{position:relative;display:inline-flex;align-items:center;min-height:48px;outline:none;cursor:default}
+.lg img{height:var(--h,26px);width:auto;max-width:none;display:block}
+.lg .lg-d{display:none}
+:root[data-theme=dark] .lg .lg-l{display:none}
+:root[data-theme=dark] .lg .lg-d{display:block}
+.lg::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 6px);background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;line-height:1;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:5;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
+.lg:hover::after,.lg:focus-visible::after{opacity:1;transform:translateY(0)}
+.lg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media(max-width:759px){.lg img{height:calc(var(--h,26px)*.82)}}
+.xp-hm{display:none}
+@media(max-width:759px){
+.xp .xp-h.xp3,.xp .xp-row.xp3{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"co ro" "co yr";column-gap:16px;row-gap:2px}
+.xp .xp-h.xp3{grid-template-areas:"co ro"}
+.xp .xp-h.xp3 span:nth-child(2),.xp .xp-h.xp3 span:nth-child(3){display:none}
+.xp .xp-h.xp3 .xp-hm{display:block;grid-area:ro;text-align:right}
+.xp3 .xp-co{grid-area:co;align-self:center}
+.xp3 .xp-ro{grid-area:ro;text-align:right;font-weight:500;color:var(--ink);align-self:end;font-size:17px}
+.xp3 .xp-yr{grid-area:yr;text-align:right;font-size:14px;align-self:start}
+}
+
+.lb-nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px 16px;color:#fff}
+.lb-nav[hidden]{display:none}
+.lb-nav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;flex:none;transition:background .2s,border-color .2s}
+.lb-nav button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+.lb-nav svg{width:20px;height:20px}
+.lb-c{font-size:14px;opacity:.85;text-align:center;min-width:0;white-space:pre-wrap}
+.lb{background:rgba(14,12,9,.97)}
+@media(min-width:900px){.case h1{max-width:80%}.case .sub{max-width:80%}}
+.next .btn-line{margin-top:48px;height:40px;padding:0 18px;font-size:14px}
+.next a.n{justify-content:flex-start;align-items:flex-start;gap:20px}
+.next .nt{display:block}
