@@ -549,3 +549,39 @@ a.full-b,button.full-b{padding:0 18px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
 .toast[hidden]{display:none}
 .about-l .stmt{margin-bottom:30px}
+/* password-protected work */
+.lock{margin:0 0 clamp(56px,9vw,120px)}
+.lock-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:26px}
+.lock-ic svg{width:24px;height:24px}
+.lock .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.lock h1{font-size:clamp(38px,5.4vw,66px);line-height:1.04;letter-spacing:-.035em;font-weight:500;margin:0 0 18px;max-width:80%;text-wrap:balance}
+.lock p{color:var(--ink-2);font-size:17px;line-height:1.6;margin:0;max-width:620px}
+.lock > p{max-width:none}
+.lock form{margin-top:30px;max-width:620px}
+.lock label{display:block;font-size:14px;font-weight:500;margin-bottom:8px;color:var(--ink)}
+.lock .row{display:flex;gap:10px;flex-wrap:wrap}
+.lock input{flex:1 1 220px;min-width:0;height:48px;padding:0 16px;border:1.5px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.lock input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.lock .btn-acc{margin:0;border:0;cursor:pointer;font-family:inherit}
+.lock .btn-acc[disabled]{opacity:.65;cursor:progress}
+.lock .lock-msg{min-height:22px;margin-top:12px;font-size:14px;color:var(--ink-3)}
+.lock .lock-msg.bad{color:var(--accent)}
+.lock-foot{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;max-width:620px}
+.lock-foot a{text-decoration:underline;text-underline-offset:4px}
+.unlocked .lock{display:none}
+.tile-locked{position:relative}
+.tile-a{display:flex;flex-direction:column;gap:14px;color:inherit}
+.tile-ov{position:absolute;left:0;right:0;top:0;aspect-ratio:4/3;z-index:2;pointer-events:none}
+.tile-tip{position:absolute;left:50%;bottom:16px;width:max-content;max-width:calc(100% - 32px);padding:12px 14px;border-radius:12px;background:rgba(23,21,15,.92);color:#fff;font-size:13.5px;line-height:1.5;text-align:center;box-shadow:0 10px 30px -10px rgba(23,21,15,.55);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility 0s linear .2s}
+.tile-locked:hover .tile-tip,.tile-locked:focus-within .tile-tip{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition-delay:0s}
+.tile-tip a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.tile-tip .copy-btn{width:26px;height:26px;margin-left:6px;vertical-align:middle;border-color:rgba(255,255,255,.35);background:transparent;color:#fff}
+.tile-tip .copy-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.tile-tip .copy-btn svg{width:15px;height:15px}
+.lock-page{padding-top:clamp(130px,18vh,160px)}
+.lock .lock-ask{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.lock-foot{flex-direction:column;align-items:flex-start;gap:12px}
+.copy-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.copy-btn:hover{background:var(--hover-bg);color:var(--hover-text);border-color:transparent}
+.copy-btn.done{color:var(--accent);border-color:var(--accent)}
+.copy-btn svg{width:17px;height:17px}

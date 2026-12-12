@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customer Profile Dashboard · Clive Fernandes</title>
-<meta name="description" content="A single, unified view of one customer.">
-<meta property="og:title" content="Customer Profile Dashboard · Clive Fernandes">
-<meta property="og:description" content="A single, unified view of one customer.">
+<title>Blue Dart Customer App · Clive Fernandes</title>
+<meta name="description" content="UI exploration for Blue Dart’s customer app: the home screen, delivery alerts and a five-screen onboarding.">
+<meta property="og:title" content="Blue Dart Customer App · Clive Fernandes">
+<meta property="og:description" content="UI exploration for Blue Dart’s customer app: the home screen, delivery alerts and a five-screen onboarding.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clive Fernandes">
-<meta property="og:url" content="https://clivedesign.github.io/portfolio/work/p/customer-profile-dashboard.html">
+<meta property="og:url" content="https://clivedesign.github.io/portfolio/work/p/bluedartapp.html">
 <meta property="og:image" content="https://clivedesign.github.io/portfolio/assets/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Home page of Clive Fernandes&#39;s design portfolio">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://clivedesign.github.io/portfolio/work/p/customer-profile-dashboard.html">
+<link rel="canonical" href="https://clivedesign.github.io/portfolio/work/p/bluedartapp.html">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
@@ -25,6 +25,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script>try{var t=localStorage.getItem('cf-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.ui-h{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.01em;margin:56px 0 6px}
+.ui-p{color:var(--ink-2);margin:0 0 20px}
+.ui-g{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ui-g.app{max-width:860px}
+@media(min-width:700px){.ui-g.onb{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.ui-g.onb{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ui-f{margin:0}
+.ui-f div{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--shot)}
+.ui-f img{display:block;width:100%;height:auto;cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ui-f:hover img{transform:scale(1.02)}
+.ui-f figcaption{font-size:14px;color:var(--ink-3);margin-top:10px;line-height:1.45}
+.ui-f figcaption b{display:block;color:var(--ink);font-weight:500}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,18 +57,24 @@
 <div class="ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main id="main"><article class="case wrap proj" id="top">
   <div class="crumb crumb-r"><a class="back" href="../all.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a><a class="btn-line va" href="../all.html">View All Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  <h1 data-reveal>Customer Profile Dashboard</h1>
-  <p class="sub" data-reveal style="--d:.08s">A single, unified view of one customer.</p>
+  <h1 data-reveal>Blue Dart Customer App</h1>
+  <p class="sub" data-reveal style="--d:.08s">UI exploration for Blue Dart’s customer app: the home screen, delivery alerts and a five-screen onboarding.</p>
   <div class="intro">
-    <div class="l" data-reveal><p>Personal details and segment, contact details, transactions and services used, a score board, recent activity and recommendations, built as a working front end in HTML, CSS, JavaScript and Bootstrap.</p><div class="tags"><span>Dashboard</span><span>CRM</span></div></div>
-    <dl class="meta" data-reveal style="--d:.1s"><div><dt class="mono">Type</dt><dd>Web app</dd></div><div><dt class="mono">Tools</dt><dd>HTML, CSS, JavaScript, Bootstrap</dd></div></dl>
+    <div class="l" data-reveal><p>Two sets of screens for the same app. The home screen puts four jobs a tap away, and alerts follow a parcel from dispatch to the door, each one saying what to do next. The onboarding introduces those jobs one card at a time, with an illustration drawn for each.</p><div class="tags"><span>Mobile</span><span>Onboarding</span><span>Illustration</span></div></div>
+    <dl class="meta" data-reveal style="--d:.1s"><div><dt class="mono">Company</dt><dd>Blue Dart DHL</dd></div><div><dt class="mono">Type</dt><dd>Mobile app</dd></div><div><dt class="mono">Tools</dt><dd>Adobe XD · Photoshop · Illustrator</dd></div></dl>
   </div>
-  <figure class="shot" data-reveal><div><img src="../../assets/img/customer-profile-dashboard/dashboard.jpg" width="1366" height="1345" alt="Customer 360° view: personal details, segment, contact details, score board, transactions, complaints, interests and recommendations" data-zoom></div><figcaption>Click the dashboard to see it full size.</figcaption></figure>
+  <h2 class="ui-h" data-reveal>The app</h2>
+  <p class="ui-p" data-reveal>Click any screen to see it full size.</p>
+  <div class="ui-g app"><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/home.jpg" data-full="../../assets/img/blue-dart-app/home-full.jpg" width="720" height="1314" alt="The app home screen with four large cards" loading="lazy" data-zoom></div><figcaption><b>Home</b>Track a shipment, find an outlet, check rates or get in touch, one tap each.</figcaption></figure><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/alerts.jpg" data-full="../../assets/img/blue-dart-app/alerts-full.jpg" width="720" height="1255" alt="Notifications and alerts for a shipment" loading="lazy" data-zoom></div><figcaption><b>Notifications and alerts</b>Out for delivery, delivered, dispatched and undelivered, each saying what happens next.</figcaption></figure></div>
+  <h2 class="ui-h" data-reveal>Onboarding</h2>
+  <p class="ui-p" data-reveal>Five cards, one job each, with Skip always available.</p>
+  <div class="ui-g onb"><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/onb-track.jpg" data-full="../../assets/img/blue-dart-app/onb-track-full.jpg" width="720" height="1281" alt="Onboarding card: Track shipments" loading="lazy" data-zoom></div><figcaption><b>Track shipments</b>By waybill or reference number, or all of them in one place after logging in.</figcaption></figure><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/onb-rate.jpg" data-full="../../assets/img/blue-dart-app/onb-rate-full.jpg" width="720" height="1283" alt="Onboarding card: Rate calculator" loading="lazy" data-zoom></div><figcaption><b>Rate calculator</b>Time and cost for a shipment, from its dimensions.</figcaption></figure><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/onb-outlets.jpg" data-full="../../assets/img/blue-dart-app/onb-outlets-full.jpg" width="720" height="1281" alt="Onboarding card: Locate outlets" loading="lazy" data-zoom></div><figcaption><b>Locate outlets</b>The nearest Blue Dart outlet for pickup and delivery.</figcaption></figure><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/onb-live.jpg" data-full="../../assets/img/blue-dart-app/onb-live-full.jpg" width="720" height="1281" alt="Onboarding card: Live tracking" loading="lazy" data-zoom></div><figcaption><b>Live tracking</b>Real-time updates as a shipment moves.</figcaption></figure><figure class="ui-f" data-reveal><div><img src="../../assets/img/blue-dart-app/onb-support.jpg" data-full="../../assets/img/blue-dart-app/onb-support-full.jpg" width="720" height="1281" alt="Onboarding card: 24/7 support" loading="lazy" data-zoom></div><figcaption><b>24/7 support</b>Phone, chat or email, around the clock.</figcaption></figure></div>
   <div class="next"><div class="mono">Next project</div>
-    <a class="n" href="retailer-dashboard.html"><span class="nt">Retailer Dashboard for Consumer Behaviour</span><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="n" href="bluedartdashboards.html"><span class="nt">Blue Dart Operations Dashboards</span><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="btn-line va" href="../all.html">View All Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-</article></main>
+</article>
+</main>
 <footer class="ftr"><div class="haze" aria-hidden="true"></div><div class="wrap">
   <div class="ftr-g">
     <div class="ftr-b"><svg viewBox="45 387 1450 860" fill="currentColor" aria-hidden="true"><path d="M607 1224.4A429 429 0 1 1 474 387.5H1493C1430 482 1310 597.0 1150 597.0H474A219.5 219.5 0 1 0 607 991.1ZM693 683H1200C1148 768 1038 884 899 897C878 1013 818 1118 693 1187Z"/></svg>

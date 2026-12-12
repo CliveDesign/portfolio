@@ -214,7 +214,7 @@
 /* click-to-enlarge for any img[data-zoom] (pages with their own #lb keep theirs).
    Images that share a data-g value form a gallery: prev/next buttons and arrow keys step through them. */
 (() => {
-  if (document.getElementById('lb') || !document.querySelector('img[data-zoom]')) return;
+  if (document.getElementById('lb') || !document.querySelector('img[data-zoom], [data-zoom-later]')) return;
   const lb = document.createElement('div');
   lb.className = 'lb'; lb.id = 'lb'; lb.hidden = true;
   lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Full-size image');
@@ -278,24 +278,45 @@
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 120); });
 })();
 
+/* A short status message at the bottom of the screen, and copying text to the clipboard. */
+window.cfToast = (() => {
+  let el, timer;
+  return msg => {
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.hidden = true; document.body.appendChild(el); }
+    el.textContent = msg; el.hidden = false; clearTimeout(timer); timer = setTimeout(() => { el.hidden = true; }, 3500);
+  };
+})();
+window.cfCopy = text => {
+  try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text); } catch (e) {}
+  return new Promise((ok, fail) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+    ta.remove();
+  });
+};
+
 /* Email links open the visitor's mail app. In a framed preview, where mail links are often blocked,
    clicking one also copies the address and says so, so the visitor always has it. */
 (() => {
   if (window.self === window.top) return;
-  const links = document.querySelectorAll('a[href^="mailto:"]');
-  if (!links.length) return;
-  const toast = document.createElement('div');
-  toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.hidden = true;
-  document.body.appendChild(toast);
-  let timer;
-  const show = msg => { toast.textContent = msg; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 3500); };
-  links.forEach(a => a.addEventListener('click', () => {
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', () => {
     const addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
-    try {
-      navigator.clipboard.writeText(addr).then(() => show('Email address copied: ' + addr), () => show('Email: ' + addr));
-    } catch (e) { show('Email: ' + addr); }
+    cfCopy(addr).then(() => cfToast('Email address copied: ' + addr), () => cfToast('Email: ' + addr));
   }));
 })();
+
+/* Copy buttons: data-copy holds the text, data-copied the message shown once it's copied. */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-copy]');
+  if (!b) return;
+  const v = b.dataset.copy;
+  cfCopy(v).then(() => {
+    cfToast(b.dataset.copied || 'Copied: ' + v);
+    b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1600);
+  }, () => cfToast(v));
+});
 
 /* Links to other sites, and PDFs such as the resume, open in a new tab. */
 (() => {
